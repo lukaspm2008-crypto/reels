@@ -472,6 +472,41 @@ def caption(c, blocks, t):
     c.restore()
 
 
+def caption_pop(c, blocks, t, y0=1180):
+    """V3 viral caption: 1-3 words at a time, big white Inter Black with thick dark outline, centered in the
+    middle of the frame (not in the platform UI zones), *word* = yellow, each block pops in with a small overshoot."""
+    cur = None
+    for k, (t0, b) in enumerate(blocks):
+        if t >= t0 - 0.03: cur = (k, t0, b)
+    if cur is None: return
+    k, t0, b = cur
+    u = t - t0
+    pop = 0.78 + 0.22 * eback(u / 0.14)
+    font, parts, x, y, wtot, size = draw_rich(c, b.upper(), 540, y0, 112, F_OST, '#FFFFFF', YEL, max_w=920)
+    c.save(); c.translate(540, y0); c.scale(pop, pop); c.rotate(-1.5 if k % 2 else 1.5); c.translate(-540, -y0)
+    for p_, hl in parts:
+        sh = P('#000000', 120); sh.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 6))
+        c.drawString(p_, x + 4, y + 10, font, sh)
+        st = P('#0B0F1C', 255, 18)
+        c.drawString(p_, x, y, font, st)
+        c.drawString(p_, x, y, font, P(YEL if hl else '#FFFFFF'))
+        x += font.measureText(p_)
+    c.restore()
+
+
+def studio_bg(c, top='#7FD3F7', bottom='#3BA7E0'):
+    """V3 clean 'studio' backdrop like top 3D fact channels: smooth vertical gradient + soft centre light + vignette."""
+    g = skia.Paint(AntiAlias=True)
+    g.setShader(skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, 1920)], [C(top), C(bottom)]))
+    c.drawRect(skia.Rect.MakeWH(1080, 1920), g)
+    r = skia.Paint(AntiAlias=True)
+    r.setShader(skia.GradientShader.MakeRadial(skia.Point(540, 820), 900, [C('#FFFFFF', 70), C('#FFFFFF', 0)]))
+    c.drawRect(skia.Rect.MakeWH(1080, 1920), r)
+    v = skia.Paint(AntiAlias=True)
+    v.setShader(skia.GradientShader.MakeRadial(skia.Point(540, 960), 1250, [C('#000000', 0), C('#000000', 0), C('#000000', 70)], [0, 0.6, 1]))
+    c.drawRect(skia.Rect.MakeWH(1080, 1920), v)
+
+
 def count(t, t0, dur, v0, v1, ease=None):
     """count-up value at time t (eased); format it yourself, e.g. f"{int(count(...))} %" """
     if t < t0: return v0

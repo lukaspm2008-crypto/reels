@@ -11,9 +11,22 @@ Read this before every run. Update it after every analytics review. Keep it shor
 - Posting: 2 videos per day at **English prime time** (Lukas, 2026-11-27: not German times). Slot A **16:00 America/New_York** (US after school, UK 21:00), slot B **20:00 America/New_York** (US prime time) – see RUNBOOK 3.
 - Comments (Lukas, 2026-11-27): pinned English fact comment per video + auto-replies to new comments every run – see RUNBOOK 3b.
 - Voice: Kokoro `af_heart`, speed 1.1 (Lukas approved this voice on 2026-11-27; earlier German TTS voices were rejected as "scheiße").
-- Style-lock: flat 2D vector, cream background, coral/sky/yellow/navy palette, recurring character **Mika** (mustard hoodie).
-  Big navy headline plate at top (max 3–4 words, one word highlighted yellow), caption pill at y≈1470 (2–4 words, highlights).
-- Length 38–48 s, ~105–125 words, 12 scenes, 4 acts: hook (0–3 s) → context + open loop (3–12 s) → 3 reveal steps → payoff whose last line flows grammatically back into the first line (loop).
+- **FORMAT V3 (Lukas, 2026-11-29 – applies to every video from 004 on; 002/003 stay as they are).** Reason: nothing went viral yet,
+  topics not gripping enough, design too "cute explainer". Based on a look at the biggest animated fact channels on 2026-11-29
+  (Zack D. Films, 29.9 M subs: "How stitches work" 255 M views, "How splinters come out" 216 M, "Why the McFlurry spoon…" 167 M,
+  "How long are your blood vessels?" 158 M, "Could ancient armor stop bullets?" 157 M; FactoHolic "What if all mosquitoes disappear" 62 M,
+  Master Mind "Slicing a bullet in half?" 63 M):
+  - **Look:** big, close, shaded "almost-3D" objects that fill the frame (cross-sections, x-ray/cutaway views, slow-mo impacts, macro close-ups),
+    clean `studio_bg()` gradient backdrop, soft shadows + highlights (`shaded_*`, `contact_shadow`, `glow`). Mika only as a small "scale" figure
+    when needed – the OBJECT/BODY is the star, not a cartoon room. No top headline plate (`ost`) except optionally in the hook.
+  - **Captions:** `CAPTION_STYLE = "pop"` → 1–3 words at a time, huge white Inter Black with thick dark outline, centred at y≈1180, one *yellow* word.
+  - **Pacing:** visual change every 1.5–2.5 s (cut, zoom, cutaway, slow-mo); length **25–38 s**, ~70–100 words, 10–14 scenes.
+  - **Title format:** short question or "How X works" + one emoji, e.g. "Could a bulletproof vest stop a sword? 🤔", "What happens if you swallow gum? 😳".
+- Topics V3 – **gripping, debatable, "I need to know that"**: the viewer must have a reason to stay and to argue in the comments.
+  Prefer: How does X work inside the body (non-graphic) · Could X stop/beat Y? · What if X disappeared/happened? · Why is X designed like this? ·
+  Myths everyone believes (and the debate around them) · "Is it actually dangerous to…?" · Survival/extreme physics.
+  Every video ends with a **debate question** in the pinned comment ("Would you try it?", "Team A or Team B?"). No gore, no medical advice,
+  no misinformation – contested claims are presented with both sides and a source.
 - Every factual claim needs a real, checkable source (study/author/year) – put it in the description.
 
 ## KEEP (confirmed by data)
@@ -44,6 +57,11 @@ Read this before every run. Update it after every analytics review. Keep it shor
 - H4 note: 002 + 003 (both psychology) were built before the category rule arrived → next runs should pick non-psychology categories first.
 
 ## Topic backlog (not used yet – ideas, not a must; any category is fine)
+- V3 ideas: What happens if you swallow gum? · Could a bulletproof vest stop a sword/arrow? · What if the Moon disappeared? ·
+  Why your knuckles crack (and is it bad?) · How a tattoo needle actually works · Why airplane windows are round ·
+  Could you survive falling into a black hole? · What happens to your body in space without a suit? · Why you shouldn't
+  hold in a sneeze · Is the 5-second rule real? · Why the Titanic really sank (rivets vs. iceberg debate) ·
+  Could a human outrun a T-rex? · Why your phone dies faster in the cold · How a seatbelt actually saves you
 - Tip-of-the-tongue / "Treppenwitz" (l'esprit de l'escalier) – why the perfect comeback comes too late
 - Zeigarnik effect – unfinished tasks keep you up at night (see fact note: weak replication)
 - Baader-Meinhof (frequency illusion) – suddenly seeing it everywhere

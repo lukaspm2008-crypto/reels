@@ -34,10 +34,14 @@ Run the two agents one after the other (they share the CPU).
 - Pick a topic from any category (backlog in channel_memory or your own idea) – vary categories, never repeat a topic from video_log,
   and give the two daily videos different categories unless the analytics clearly favour one.
 - Verify the core fact with WebSearch; note the source (author, year). If the fact is shaky, pick another topic.
-- Write 12 lines (one per scene), 105–125 words total, hook ≤ 13 words, open loop in line 2–3, payoff at the end, and a
-  last line that flows grammatically back into line 1 (seamless loop). Short, spoken, no filler ("In this video…").
+- **FORMAT V3 (from episode 004 on – read "FORMAT V3" + "Topics V3" in channel_memory first).** Gripping/debatable topic,
+  10–14 lines, ~70–100 words (25–38 s), hook = question or bold claim ≤ 10 words, payoff at the end, last line flows back into line 1
+  (seamless loop). Short, spoken, no filler ("In this video…"). Pinned comment = debate question.
 
 ### 2b Episode code
+- **V3 look:** set `CAPTION_STYLE = "pop"`; use `studio_bg()` (vary the two gradient colours per topic) and big shaded close-up objects /
+  cross-sections that fill the frame; cut or cutaway every 1.5–2.5 s; no top `ost()` plate except optionally in the hook; Mika only small.
+  Older notes below about cream rooms / headline plates apply only to episodes 001–003.
 - `cp -r episodes/002-doorway-effect episodes/<NNN>-<slug>` (engine-v2 reference); delete its `build/`; edit `episode.py`:
   META (id, topic, source, youtube_title ≤ 70 chars incl. "#shorts", youtube_description, tiktok_caption, both with 4 hashtags and a
   "Send this to someone who…" line, `fact_comment` – see 3b), LINES, CAPS (2–4 words per block, `*word*` = yellow highlight), TAIL, **remove DESIGN_DUR**,

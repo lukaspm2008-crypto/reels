@@ -169,7 +169,10 @@ def draw_frame(surf, ep, tl, i, t):
     if post:
         kw = post if isinstance(post, dict) else {}
         lib.post(c, **kw)
-    lib.caption(c, tl.CAPT[i], t)
+    if getattr(ep, 'CAPTION_STYLE', 'pill') == 'pop':
+        lib.caption_pop(c, tl.CAPT[i], t)
+    else:
+        lib.caption(c, tl.CAPT[i], t)
 
 
 def render_scene(ep_dir, i):
