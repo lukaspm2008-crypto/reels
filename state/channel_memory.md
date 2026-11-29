@@ -8,7 +8,10 @@ Read this before every run. Update it after every analytics review. Keep it shor
   Let the analytics decide which categories get more slots (see TEST H4).
 - Platforms: YouTube Shorts (channel "Mysteriöse Fakten") + TikTok (same account as in Lukas' Chrome).
   Note: the YouTube channel's older videos are German mystery content – mismatch with the new English psychology format.
-- Posting: 2 videos per day at **English prime time** (Lukas, 2026-11-27: not German times). Slot A **16:00 America/New_York** (US after school, UK 21:00), slot B **20:00 America/New_York** (US prime time) – see RUNBOOK 3.
+- Posting: **1 video per day in 3D** from 2026-11-29 (Lukas approved the 3D look; ~2–2.5 h render each), at **English prime time**: publish at
+  **16:00 America/New_York** (US after school, UK 21:00) via the platforms' scheduler. Backlog videos (pending upload) may use 20:00 New York as a second slot.
+- **3D format (from 004 on):** Blender/Cycles via `engine/b3d.py` + `engine/composite3d.py` (see RUNBOOK 2). Reference: episodes/004-gum-3d-pilot.
+  Frames must be FULL and illustrative (pedestal, figure for context, comparison objects, particles + depth of field, labels, 2D overlays) – Lukas 2026-11-29.
 - Comments (Lukas, 2026-11-27): pinned English fact comment per video + auto-replies to new comments every run – see RUNBOOK 3b.
 - Voice: Kokoro `af_heart`, speed 1.1 (Lukas approved this voice on 2026-11-27; earlier German TTS voices were rejected as "scheiße").
 - **FORMAT V3 (Lukas, 2026-11-29 – applies to every video from 004 on; 002/003 stay as they are).** Reason: nothing went viral yet,

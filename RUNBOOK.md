@@ -1,12 +1,13 @@
 # RUNBOOK – daily reel run
 
-Owner: Lukas. Goal: 2 animated English educational Shorts per day (topics vary freely) on **YouTube Shorts + TikTok**, improved every day from the analytics.
+Owner: Lukas. Goal: **1 high-quality 3D-animated English Short per day** (Lukas approved the 3D look on 2026-11-29; 3D render ≈ 2–2.5 h per video,
+so 1/day instead of 2) on **YouTube Shorts + TikTok**, topics vary freely, improved every day from the analytics.
 One daily run (started by a scheduled task, ~17:40 Berlin) does everything below. Write all messages to Lukas in **German**, short and direct.
 
 ## 0 · Setup (fresh session)
 1. Attach + clone this repo: `add_repo lukaspm2008-crypto/reels` (access: push), then
    `git clone --depth 1 https://github.com/lukaspm2008-crypto/reels /home/claude/reels`.
-2. `bash /home/claude/reels/setup.sh` (installs skia-python, kokoro-onnx …, downloads the voice model to /tmp/kokoro).
+2. `bash /home/claude/reels/setup.sh` (installs skia-python, kokoro-onnx, **bpy = Blender 5.3** …, downloads the voice model to /tmp/kokoro).
 3. Read `state/channel_memory.md` and `state/video_log.md`.
 
 ## 1 · Analytics → Keep/Kill/Test  (model: **Haiku**)
@@ -26,9 +27,37 @@ Shares/views < 1.5 % weak · saves/views < 2 % weak · comments/views < 0.5 % we
 Then update `state/channel_memory.md` (move proven rules to KEEP/KILL, add/close TEST hypotheses). Each change must cite the numbers.
 Videos younger than 24 h: don't judge them yet.
 
-## 2 · Produce 2 videos  (model: **Opus**)
-For each of the two videos spawn an Agent with `model: "opus"` and this brief: today's Keep/Kill/Test rules + the topic + "follow RUNBOOK section 2".
-Run the two agents one after the other (they share the CPU).
+## 2 · Produce today's video in **3D**  (model: **Opus**)
+Spawn one Agent with `model: "opus"` and this brief: today's Keep/Kill/Test rules + "follow RUNBOOK section 2 (3D)".
+Reference episode: `episodes/004-gum-3d-pilot` (episode.py + scenes3d.py) – read both before writing a new one.
+
+1. **Topic + script** – rules of 2a below (FORMAT V3: gripping/debatable, 10–12 lines, ~70–95 words, 25–32 s, hook ≤ 10 words, loop ending).
+   Choose topics that work with **objects / cross-sections / simple physics** (body inside views, everyday objects, "could X stop Y",
+   "what if"): these look great in clean 3D. Avoid topics that need realistic humans or faces.
+2. `mkdir episodes/<NNN>-<slug>`; write `episode.py` (copy 004's structure: META incl. pinned_comment, VOICE, SPEED, LINES, CAPS, TAIL,
+   BG per shot, optional `overlay()`, `sfx_cues()`), then `python3 engine/composite3d.py episodes/<id> timeline` → frames per shot.
+3. Write `scenes3d.py` with `build_shot(SHOT, N)` – one block per line/shot, built with `engine/b3d.py` helpers: `blob()` (glossy lumpy
+   sphere), `cutter()` + `cutaway()` (cross-section of any mesh), `tube_from_points()`, `path_curve()` + `follow()` (object moving along a
+   path), `text3d()` (3D words, max 2 words), `camera(loc, look, lens)` + keyframes, `stomach()/acid()/bubbles()/intestine()` anatomy props,
+   `pop_in()`, materials in `M` (or `mat()` for new ones), and **`bake()` every static object** (otherwise render time explodes).
+   **Full, illustrative frames (Lukas 2026-11-29: "the videos were very empty – make them fuller"):** every shot has
+   (a) the main subject big in the upper 2/3, (b) context around it – `pedestal()` under floating objects, a `figure()` for scale/
+   story (the person whose stomach/arm/… it is), comparison objects (e.g. coin, hand, ruler, second version of the thing),
+   (c) background depth – `particles()` + `dof(cam, subject)`, (d) 1–2 `label()` words naming parts, plus a 2D `overlay()`
+   (counter, arrow, %, timer) in at least 3 shots. No shot may show just one object on a plain backdrop.
+   Rules: object already moving in frame 1; camera always drifting/pushing; something changes every 1.5–2.5 s; big subject in the
+   upper 2/3 (captions sit at y≈1330); vary camera angles between shots; ≤ 50 objects per shot; avoid big transparent/glass areas
+   (they triple render time – 004's acid shots took ~20 s/frame vs ~6 s elsewhere).
+4. `python3 engine/composite3d.py episodes/<id> stills` → look at `build/stills.png` (Read tool). Fix framing/overlaps, re-run stills.
+5. **Render**: `python3 engine/composite3d.py episodes/<id> render` – takes ~1.5–2.5 h. Run it with Bash `run_in_background` (timeout max)
+   and poll every ~10 min with `sleep 590`. A background command is killed after 2 h: just start the same command again – it resumes
+   where it stopped. Never reply/finish while it is still running.
+6. `python3 engine/composite3d.py episodes/<id> test 1@0 5@30` (check captions/overlays), then `... build` → `build/final.mp4`,
+   `build/upload.mp4` (< 3.6 MB for the browser upload), `build/contact.png` – look at contact.png before uploading.
+7. Copy `build/upload.mp4` to `videos/video-<NNN>-<slug>.mp4` and commit it (episode build/ folders are git-ignored).
+If the 3D render fails twice, fall back to the 2D engine (legacy section below) so the day still gets a video.
+
+## 2-legacy · 2D engine (episodes 001–003; fallback only)
 
 ### 2a Topic + script
 - Pick a topic from any category (backlog in channel_memory or your own idea) – vary categories, never repeat a topic from video_log,
