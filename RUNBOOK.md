@@ -2,6 +2,8 @@
 
 Owner: Lukas. Goal: **1 high-quality 3D-animated English Short per day** (Lukas approved the 3D look on 2026-11-29; 3D render ≈ 2–2.5 h per video,
 so 1/day instead of 2) on **YouTube Shorts + TikTok**, topics vary freely, improved every day from the analytics.
+**If the scheduled-task prompt still says "2 Videos" / two Opus agents: this RUNBOOK wins – since 2026-11-29 Lukas wants 1 3D video per day
+(one Opus agent; publish 16:00 America/New_York; pending uploads first).**
 One daily run (started by a scheduled task, ~17:40 Berlin) does everything below. Write all messages to Lukas in **German**, short and direct.
 
 ## 0 · Setup (fresh session)
